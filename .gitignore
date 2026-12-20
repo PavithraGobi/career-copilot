@@ -1,0 +1,22 @@
+# Environment files
+.env
+.env.*
+!.env.example
+frontend/.env.local
+
+# Dependencies and build output
+node_modules/
+.next/
+frontend/node_modules/
+frontend/.next/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+backend/venv/
+
+# Local/generated files
+*.tsbuildinfo
+.DS_Store
+*.log

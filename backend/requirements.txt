@@ -1,0 +1,17 @@
+# Core web framework
+fastapi==0.136.1
+uvicorn[standard]==0.34.0
+
+# Async Postgres (Supabase) driver + ORM
+asyncpg==0.30.0
+sqlalchemy==2.0.36
+
+# Validation / schemas
+pydantic>=2.12.5,<3.0.0
+
+# Gemini 2.5 Flash SDK — pinned below 3.0.0 per Google's own guidance, since the
+# next major version changes automatic function-calling behavior we don't use here.
+google-genai>=2.20.0,<3.0.0
+
+# Local .env loading (uvicorn dev runs; Render sets real env vars in production)
+python-dotenv==1.0.1

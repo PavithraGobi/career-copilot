@@ -2,6 +2,8 @@
 
 CareerCopilot helps students see where they fit, what skills to learn next, and how to prepare with confidence.
 
+**Live demo:** https://career-copilot-five-lyart.vercel.app/
+
 Students choose a target role, rate their skills, and get a readiness score, best-fit role cards, a skill-gap view, and a personalized 12-week roadmap.
 
 ## Features
@@ -73,11 +75,10 @@ Open the local Next.js URL shown in the terminal.
 
 ## Status
 
-The application works locally end to end. Deployment to Vercel (frontend) and Render (backend), fuller API tests, and campus real-data integration are in progress.
+The application is deployed on Vercel (frontend) and Render (backend) and works end to end. Campus real-data integration is in progress.
 
 ## Future work
 
-- Deploy frontend and backend
 - Add screenshots and a short demo video
 - Expand automated tests and CI
 - Replace campus sample data with real cohort data

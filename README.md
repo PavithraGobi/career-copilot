@@ -1,23 +1,29 @@
 # CareerCopilot
 
-CareerCopilot is a full-stack web application that helps students understand skill gaps for a target role and generate a structured learning roadmap.
+CareerCopilot helps students see where they fit, what skills to learn next, and how to prepare with confidence.
 
-Students rate their current skills, choose a target role, and receive a gap analysis with an 8–24 week roadmap, progress/catch-up support, evidence tracking, and PDF export.
+Students choose a target role, rate their skills, and get a readiness score, best-fit role cards, a skill-gap view, and a personalized 12-week roadmap.
 
 ## Features
 
-- Skill assessment form
-- Target-role gap dashboard
-- Personalized roadmap timeline
-- Catch-up planning when progress falls behind
-- Evidence panel for completed work
-- PDF export
-- Campus-focused page
+- Email and Google sign-in
+- Five target roles, including Full-Stack Developer and AI/ML Integration Engineer
+- Readiness score and skill-gap analysis
+- Best-fit role cards with “learn next” guidance
+- Gemini-powered 12-week roadmap with progress tracking
+- Resume PDF upload and job-description match
+- GitHub skill evidence from public repositories
+- Company eligibility check using CGPA, backlogs, batch, and skills
+- Mock interview practice
+- Simple-words explanations and a “How it works” guide
+- Campus cohort page (sample data is clearly labelled)
+
+Eligibility results use positive wording such as “Eligible” or “Innum idhu venum” instead of rejection-focused language. Sample company criteria are clearly labelled as sample data; students can also paste a job description to check its criteria.
 
 ## Tech stack
 
 ### Frontend
-- Next.js 14
+- Next.js 14.2.35
 - React 18
 - TypeScript
 - Tailwind CSS
@@ -29,7 +35,7 @@ Students rate their current skills, choose a target role, and receive a gap anal
 - SQLAlchemy with asyncpg
 - Supabase/Postgres
 - Pydantic
-- Google Gemini integration
+- Google Gemini
 
 ## Project structure
 
@@ -67,11 +73,12 @@ Open the local Next.js URL shown in the terminal.
 
 ## Status
 
-This project is under active development. Deployment, final backend-route verification, and production hardening are still in progress.
+The application works locally end to end. Deployment to Vercel (frontend) and Render (backend), fuller API tests, and campus real-data integration are in progress.
 
 ## Future work
 
-- Add screenshots and a short demo video
 - Deploy frontend and backend
-- Add automated tests and CI
+- Add screenshots and a short demo video
+- Expand automated tests and CI
+- Replace campus sample data with real cohort data
 - Select and add a license

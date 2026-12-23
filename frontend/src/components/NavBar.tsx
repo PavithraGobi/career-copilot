@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Compass, Github, RotateCcw, Sparkles, Users } from "lucide-react";
+import { CircleCheck, Compass, Github, Mic, RotateCcw, Sparkles, Users } from "lucide-react";
 
 const NAV_LINKS = [
   { href: "/", label: "Student Assessment", icon: Sparkles },
+  { href: "/eligibility", label: "Eligibility", icon: CircleCheck },
+  { href: "/interview", label: "Mock Interview", icon: Mic },
   { href: "/campus", label: "Campus Cohort", icon: Users },
 ] as const;
 

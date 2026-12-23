@@ -15,3 +15,6 @@ google-genai>=2.20.0,<3.0.0
 
 # Local .env loading (uvicorn dev runs; Render sets real env vars in production)
 python-dotenv==1.0.1
+
+# Supabase token check
+httpx>=0.28,<1.0

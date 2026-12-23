@@ -7,11 +7,10 @@ import type {
   RoadmapResponse,
   RolesListResponse,
 } from "@/types/api";
+import { supabase } from "@/lib/supabase";
 
 export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000/api/v1";
-
-const CLIENT_USER_ID_STORAGE_KEY = "careercopilot_client_user_id";
 
 export class ApiRequestError extends Error {
   statusCode: number;
@@ -23,26 +22,6 @@ export class ApiRequestError extends Error {
     this.statusCode = statusCode;
     this.code = code;
   }
-}
-
-export function getOrCreateClientUserId(): string {
-  if (typeof window === "undefined") {
-    return "00000000-0000-0000-0000-000000000000";
-  }
-
-  const existing = window.localStorage.getItem(CLIENT_USER_ID_STORAGE_KEY);
-  if (existing) return existing;
-
-  const generated =
-    typeof crypto !== "undefined" && "randomUUID" in crypto
-      ? crypto.randomUUID()
-      : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) => {
-          const n = Number(c);
-          return (n ^ (Math.floor(Math.random() * 16) >> (n / 4))).toString(16);
-        });
-
-  window.localStorage.setItem(CLIENT_USER_ID_STORAGE_KEY, generated);
-  return generated;
 }
 
 async function request<TResponse>(
@@ -105,14 +84,15 @@ export function fetchGapAnalysis(
   });
 }
 
-export function fetchRoadmap(
+export async function fetchRoadmap(
   payload: RoadmapRequest,
   _signal?: AbortSignal
 ): Promise<RoadmapResponse> {
+  const { data } = await supabase.auth.getSession();
   return request<RoadmapResponse>("/roadmap", {
     method: "POST",
     headers: {
-      "X-User-Id": getOrCreateClientUserId(),
+      Authorization: `Bearer ${data.session?.access_token ?? ""}`,
     },
     body: JSON.stringify(payload),
   });

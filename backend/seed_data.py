@@ -28,6 +28,8 @@ CAREER_ROLES = [
     {"name": "Data Analyst", "slug": "data-analyst"},
     {"name": "BI Analyst", "slug": "bi-analyst"},
     {"name": "Analytics Engineer", "slug": "analytics-engineer"},
+    {"name": "Full-Stack Developer", "slug": "full-stack-developer"},
+    {"name": "AI/ML Integration Engineer", "slug": "ai-integration-engineer"},
 ]
 
 # (role_slug, skill_name, demand_pct) — 2026 market benchmarks
@@ -49,6 +51,20 @@ BENCHMARKS: list[tuple[str, str, int]] = [
     ("analytics-engineer", "dbt", 60),
     ("analytics-engineer", "Git", 55),
     ("analytics-engineer", "Data Pipelines", 50),
+
+    ("full-stack-developer", "JavaScript", 85),
+    ("full-stack-developer", "React", 75),
+    ("full-stack-developer", "REST APIs", 70),
+    ("full-stack-developer", "SQL", 65),
+    ("full-stack-developer", "Git", 65),
+    ("full-stack-developer", "Node.js", 55),
+
+    ("ai-integration-engineer", "Python", 85),
+    ("ai-integration-engineer", "REST APIs", 70),
+    ("ai-integration-engineer", "LLM APIs", 65),
+    ("ai-integration-engineer", "FastAPI", 55),
+    ("ai-integration-engineer", "SQL", 50),
+    ("ai-integration-engineer", "Git", 50),
 ]
 
 EFFECTIVE_DATE = date(2026, 1, 1)

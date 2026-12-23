@@ -34,7 +34,7 @@ from utils.fingerprint import generate_input_fingerprint
 
 logger = logging.getLogger(__name__)
 
-MODEL_NAME = "gemini-3.8-flash"
+MODEL_NAME = "gemini-3.5-flash-lite"
 LLM_TIMEOUT_SECONDS = float(
     os.environ.get("AI_ROADMAP_TIMEOUT_SECONDS", "150")
 )
@@ -111,6 +111,8 @@ async def _get_cached_roadmap(
             GeneratedRoadmap.user_id == user_id,
             GeneratedRoadmap.role_id == role_id,
             GeneratedRoadmap.input_fingerprint == fingerprint,
+            # Fallbacks are never reused, so the next request retries the AI.
+            GeneratedRoadmap.source == ORMRoadmapSource.LLM,
             GeneratedRoadmap.status == ORMRoadmapStatus.READY,
         )
         .order_by(GeneratedRoadmap.created_at.desc())

@@ -410,7 +410,7 @@ function SkillsStep({
                 <p className="font-medium text-slate-100">{skill.skill}</p>
                 <div className="flex items-center gap-2">
                   <span className="rounded-full border border-[#1E293B] bg-[#111827] px-2 py-0.5 text-[11px] font-medium text-slate-400">
-                    2026 demand: {skill.demand_pct}%
+                    Role needs: {skill.demand_pct}%
                   </span>
                   {level && (
                     <span className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${LEVEL_CONFIG[level].pillActive}`}>

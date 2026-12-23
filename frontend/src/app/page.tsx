@@ -7,6 +7,9 @@ import AssessmentForm, {
 } from "@/components/AssessmentForm";
 import GapDashboard from "@/components/GapDashboard";
 import RoadmapTimeline from "@/components/RoadmapTimeline";
+import BestFit from "@/components/BestFit";
+import ResumeMatch from "@/components/ResumeMatch";
+import GitHubEvidence from "@/components/GitHubEvidence";
 import NavBar from "@/components/NavBar";
 import type { GapAnalysisResponse } from "@/types/api";
 
@@ -61,6 +64,9 @@ export default function HomePage() {
         {view === "results" && results && (
           <div className="animate-[fadeIn_0.5s_ease] space-y-8">
             <ResultsHeader role={results.gapAnalysis.target_role} />
+            <BestFit skills={results.currentSkills} />
+            <ResumeMatch />
+            <GitHubEvidence />
             {/* reportRef wraps everything the PDF export should capture. */}
             <div ref={reportRef} className="space-y-8">
               <GapDashboard

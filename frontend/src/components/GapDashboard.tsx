@@ -8,7 +8,7 @@ import {
   RadarChart,
   ResponsiveContainer,
 } from "recharts";
-import { AlertTriangle, Layers, Sparkles, Zap } from "lucide-react";
+import { AlertTriangle, Layers, Sparkles } from "lucide-react";
 import type { GapAnalysisResponse, RoadmapResponse } from "@/types/api";
 
 const PRIORITY_STYLES = {
@@ -24,6 +24,13 @@ const PRIORITY_STYLES = {
   },
 } as const;
 
+const MEANINGS: Record<string, string> = {
+  DAX: "Formulas used in Power BI.",
+  dbt: "A tool to clean and organise data using SQL.",
+  "Data Modeling": "Planning how data tables connect.",
+  "Data Pipelines": "Moving data automatically from one place to another.",
+};
+
 interface GapDashboardProps {
   gapAnalysis: GapAnalysisResponse;
   roadmap: RoadmapResponse;
@@ -34,7 +41,6 @@ interface GapDashboardProps {
 export default function GapDashboard({
   gapAnalysis,
   roadmap,
-  latencyMs = 48,
 }: GapDashboardProps) {
   const criticalCount = gapAnalysis.missing_skills.filter(
     (g) => g.priority === "high"
@@ -72,33 +78,35 @@ export default function GapDashboard({
 
   return (
     <div className="space-y-6">
+      <details className="rounded-xl border border-[#1E293B] bg-[#0D1220] p-4 text-sm text-slate-300">
+        <summary className="cursor-pointer font-semibold text-slate-100">How it works</summary>
+        <ol className="mt-3 list-decimal space-y-1 pl-5">
+          <li>You rate your own skills.</li>
+          <li>We compare them with what the role needs.</li>
+          <li>You get the skills to learn first and a week-by-week plan.</li>
+        </ol>
+      </details>
+
       {/* KPI row */}
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
         <ReadinessCard score={gapAnalysis.readiness_score} />
 
         <KpiCard
           icon={<AlertTriangle className="h-4 w-4" />}
           iconClass="border-rose-400/40 bg-rose-400/10 text-rose-300"
-          label="Critical Gaps"
+          label="Learn first"
           value={criticalCount}
-          hint={criticalCount === 0 ? "None — great shape" : "Fix these first"}
+          hint={criticalCount === 0 ? "Nothing urgent" : "Most important skills"}
         />
 
         <KpiCard
           icon={<Layers className="h-4 w-4" />}
           iconClass="border-indigo-400/40 bg-indigo-400/10 text-indigo-300"
-          label="Sprints"
+          label="Study blocks"
           value={sprintCount}
-          hint={`${sprintCount * 2}-week roadmap`}
+          hint={`${sprintCount * 2}-week plan, 2 weeks each`}
         />
 
-        <KpiCard
-          icon={<Zap className="h-4 w-4" />}
-          iconClass="border-cyan-400/40 bg-cyan-400/10 text-cyan-300"
-          label="Fast-path Latency"
-          value={`${latencyMs}ms`}
-          hint="Deterministic scoring"
-        />
       </div>
 
       {/* Gap summary, straight from the backend */}
@@ -111,11 +119,10 @@ export default function GapDashboard({
         <div className="flex items-center justify-between">
           <div>
             <h3 className="font-semibold text-slate-100">
-              You vs. 2026 Market Demand
+              Your Skills vs What the Role Needs
             </h3>
             <p className="mt-0.5 text-sm text-slate-400">
-              Where your self-rating sits against what {gapAnalysis.target_role}{" "}
-              hiring bars expect.
+              Your own rating compared with a sample benchmark for {gapAnalysis.target_role}. Not live job data.
             </p>
           </div>
           <Legend />
@@ -135,7 +142,7 @@ export default function GapDashboard({
                 strokeWidth={2}
               />
               <Radar
-                name="Market demand"
+                name="Role needs"
                 dataKey="marketDemand"
                 stroke="#6366F1"
                 fill="#6366F1"
@@ -149,9 +156,9 @@ export default function GapDashboard({
 
       {/* Priority gap matrix */}
       <div className="rounded-2xl border border-[#1E293B] bg-[#0D1220] p-5 sm:p-6">
-        <h3 className="font-semibold text-slate-100">Priority Gap Matrix</h3>
+        <h3 className="font-semibold text-slate-100">Skills to learn</h3>
         <p className="mt-0.5 text-sm text-slate-400">
-          Ordered by urgency, then by the size of the gap.
+          Most important first.
         </p>
 
         {prioritizedGaps.length === 0 ? (
@@ -174,10 +181,16 @@ export default function GapDashboard({
                     </span>
                   </div>
                   <p className="mt-1 text-xs text-slate-500">
-                    You: {gap.student_proficiency_pct}% · Market demand: {gap.demand_pct}%
+                    You: {gap.student_proficiency_pct}% · Role needs: {gap.demand_pct}%
                   </p>
+                  {MEANINGS[gap.skill] && (
+                    <details className="mt-1 text-xs text-slate-400">
+                      <summary className="cursor-pointer text-indigo-300">What is {gap.skill}?</summary>
+                      <p className="mt-1">{MEANINGS[gap.skill]}</p>
+                    </details>
+                  )}
                   <p className="mt-2 text-sm text-slate-300">
-                    💡 Close a {pointGap}-point gap here — this is one of the biggest levers on your readiness score.
+                    You are {pointGap} points below what this role needs.
                   </p>
                 </li>
               );
@@ -191,7 +204,7 @@ export default function GapDashboard({
         <div className="rounded-2xl border border-[#1E293B] bg-[#0D1220] p-5 sm:p-6">
           <h3 className="font-semibold text-slate-100">Strengths</h3>
           <p className="mt-0.5 text-sm text-slate-400">
-            Skills already meeting or beating the 2026 benchmark.
+            Skills already meeting or beating what this role needs.
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             {gapAnalysis.matched_skills.map((s) => (
@@ -216,7 +229,7 @@ function Legend() {
         <span className="h-2 w-2 rounded-full bg-[#06B6D4]" /> You
       </span>
       <span className="flex items-center gap-1.5">
-        <span className="h-2 w-2 rounded-full bg-[#6366F1]" /> Market demand
+        <span className="h-2 w-2 rounded-full bg-[#6366F1]" /> Role needs
       </span>
     </div>
   );
@@ -259,8 +272,8 @@ function ReadinessCard({ score }: { score: number }) {
         </span>
       </div>
       <div>
-        <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Readiness</p>
-        <p className="text-sm text-slate-300">Score</p>
+        <p className="text-xs font-medium uppercase tracking-wide text-slate-500">How ready</p>
+        <p className="text-sm text-slate-300">you are</p>
       </div>
     </div>
   );

@@ -64,28 +64,23 @@ def _build_gap_summary(role_name: str, missing: list[MissingSkillOut], readiness
     """Rule-based (non-LLM) 2-3 sentence summary — also usable as an LLM prompt seed later."""
     if not missing:
         return (
-            f"The student meets the benchmarked skill demands for {role_name} across all tracked "
-            f"skills, with a readiness score of {readiness_score}%. "
-            "Remaining effort should shift toward portfolio depth, case studies, and interview prep "
-            "rather than core skill acquisition."
+            f"You meet the sample benchmark for {role_name} in all tracked "
+            f"skills, with a score of {readiness_score}%. "
+            "Next, focus on your portfolio, case studies and interview practice."
         )
 
     high_priority_names = [m.skill for m in missing if m.priority == PriorityLevel.HIGH]
-    top_gap = missing[0]
+    top_gap = max(missing, key=lambda m: m.demand_pct - m.student_proficiency_pct)
 
     lead = (
-        f"The student's readiness score against {role_name} market benchmarks is {readiness_score}%, "
-        f"with the largest gap in {top_gap.skill} ({top_gap.demand_pct}% market demand vs "
-        f"{top_gap.student_proficiency_pct}% current proficiency)."
+        f"You are {readiness_score}% ready for {role_name}. Your biggest gap is {top_gap.skill}: "
+        f"you rated {top_gap.student_proficiency_pct}% and the role needs {top_gap.demand_pct}%."
     )
     if high_priority_names:
-        middle = (
-            f" {len(high_priority_names)} high-priority skill area(s) — "
-            f"{', '.join(high_priority_names)} — require focused attention within the available timeline."
-        )
+        middle = f" Learn these first: {', '.join(high_priority_names)}."
     else:
-        middle = " No high-priority gaps were found; remaining gaps are medium-priority reinforcement."
-    tail = " A sprint plan sequenced by priority will close the highest-impact gaps first."
+        middle = " The remaining gaps are small."
+    tail = " The plan below takes them step by step."
 
     return lead + middle + tail
 

@@ -22,6 +22,16 @@ Students choose a target role, rate their skills, and get a readiness score, bes
 
 Eligibility results use positive wording such as “Eligible” or “Innum idhu venum” instead of rejection-focused language. Sample company criteria are clearly labelled as sample data; students can also paste a job description to check its criteria.
 
+## Screenshots
+
+![Readiness report](docs/screenshots/readiness-report.png)
+
+![Skill gap](docs/screenshots/skill-gap.png)
+
+![Eligibility check](docs/screenshots/eligibility.png)
+
+![Mock interview](docs/screenshots/mock-interview.png)
+
 ## Tech stack
 
 ### Frontend
@@ -79,7 +89,7 @@ The application is deployed on Vercel (frontend) and Render (backend) and works 
 
 ## Future work
 
-- Add screenshots and a short demo video
+- Add a short demo video
 - Expand automated tests and CI
 - Replace campus sample data with real cohort data
 - Select and add a license
